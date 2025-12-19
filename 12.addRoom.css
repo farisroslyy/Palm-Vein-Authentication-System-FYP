@@ -1,0 +1,271 @@
+/* 12.addRoom.css */
+/* Add Room – full-width wide form layout */
+
+.add-room-card {
+    max-width: 1250px;
+    margin: 50px auto 0;
+    padding: 60px 60px 70px;
+    border-radius: 26px;
+    background: #ffffff;
+    margin-top: 10px;
+    box-shadow: 0 18px 45px rgba(15, 35, 80, 0.08);
+}
+
+/* Header */
+.add-room-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 40px;
+}
+
+.add-room-header h2 {
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: #1e293b;
+    margin-top: -40px;
+}
+
+.close-btn {
+    background: none;
+    border: none;
+    font-size: 1.8rem;
+    color: #9ca3af;
+    cursor: pointer;
+    transition: 0.2s ease;
+    margin-top: -40px;
+}
+.close-btn:hover {
+    color: #111827;
+    transform: scale(1.1);
+}
+
+/* Form overall layout */
+.add-room-form {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+}
+
+/* Grid */
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    column-gap: 80px;
+    row-gap: 26px;
+}
+
+/* Label styling */
+.form-field label {
+    display: block;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #1f2937;
+    margin-bottom: 8px;
+}
+
+.required {
+    color: #ef4444;
+    margin-left: 3px;
+}
+
+/* === Inputs & Selects === */
+.form-field input,
+.form-field select {
+    width: 100%;
+    border: 1.8px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 10px 14px;          /* was 10px 160px – this centred everything */
+    font-size: 1rem;
+    color: #111827;
+    outline: none;
+    transition: 0.25s ease;
+    text-align: left;            /* force text left */
+    box-sizing: border-box;
+}
+
+/* placeholder left + softer color */
+.form-field input::placeholder {
+    color: #9ca3af;
+    text-align: left;
+}
+
+/* focus state */
+.form-field input:focus,
+.form-field select:focus {
+    border-color: #2563eb;
+    background: #ffffff;
+    box-shadow: 0 0 0 1px rgba(37, 99, 235, 0.18);
+}
+
+/* prettier dropdown */
+.form-field select {
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    cursor: pointer;
+    background-image: url("data:image/svg+xml,%3Csvg width='14' height='14' viewBox='0 0 20 20' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M5 7L10 12L15 7' stroke='%2395A3BC' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    padding-right: 40px;
+}
+
+/* Bottom section */
+.form-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-top: 10px;
+    gap: 40px;
+}
+
+/* Left side (toggle + upload) */
+.form-bottom-left {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* Temporary restriction */
+.form-row-inline {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 500;
+    color: #1f2937;
+}
+
+.toggle {
+    position: relative;
+    width: 50px;
+    height: 28px;
+}
+.toggle input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+.toggle-slider {
+    position: absolute;
+    inset: 0;
+    background: #e5e7eb;
+    border-radius: 999px;
+    transition: 0.25s ease;
+}
+.toggle-slider::before {
+    content: "";
+    position: absolute;
+    height: 22px;
+    width: 22px;
+    left: 3px;
+    top: 3px;
+    background: white;
+    border-radius: 50%;
+    transition: 0.25s ease;
+}
+.toggle input:checked + .toggle-slider {
+    background: #22c55e;
+}
+.toggle input:checked + .toggle-slider::before {
+    transform: translateX(22px);
+}
+
+/* Upload button */
+.upload-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+/* circle icon button (same style as other pages) */
+.btn-icon.close-btn{
+  width:30px;
+  height:30px;
+  border-radius:999px;
+  background:#f3f4f6;
+  border:0;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+}
+
+.btn-icon.close-btn .icon{
+  width:18px;
+  height:18px;
+  fill:#2b2b2b;
+}
+
+.btn-icon.close-btn:hover{
+  background:#e9ecef;
+}
+
+
+.upload-btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #2563eb;
+    color: #ffffff;
+    border: none;
+    border-radius: 10px;
+    padding: 12px 26px;
+    font-weight: 500;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    box-shadow: 0 10px 18px rgba(37, 99, 235, 0.35);
+}
+.upload-btn:hover {
+    background: #1d4ed8;
+    transform: translateY(-1px);
+}
+.upload-btn i {
+    font-size: 1.1rem;
+}
+.upload-btn input[type="file"] {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    cursor: pointer;
+}
+.upload-file-name {
+    font-size: 0.85rem;
+    color: #6b7280;
+}
+
+/* Submit button */
+.submit-btn {
+    background: linear-gradient(135deg, #22c55e, #16a34a);
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    padding: 13px 34px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.25s ease;
+    text-decoration: none;
+    box-shadow: 0 10px 30px rgba(34, 197, 94, 0.25);
+}
+.submit-btn:hover {
+    transform: translateY(-1px);
+}
+
+/* Responsive */
+@media (max-width: 1000px) {
+    .add-room-card {
+        max-width: 94%;
+        padding: 30px 26px 40px;
+    }
+    .form-grid {
+        grid-template-columns: 1fr;
+        column-gap: 0;
+    }
+    .form-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+    }
+}

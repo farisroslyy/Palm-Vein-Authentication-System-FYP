@@ -1,0 +1,226 @@
+/* 9.editProfile.css */
+/* Extra styles on top of 3.dashboardAdmin.css + 4.manageUser.css */
+
+/* Body layout for edit form */
+.profile-body {
+    margin-top: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.profile-top-row {
+    display: grid;
+    grid-template-columns: 260px minmax(0, 1fr);
+    gap: 28px;
+}
+
+/* ✅ Bottom row = only log card (full width) */
+.profile-bottom-row {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 28px;
+}
+
+/* === Base dropdown === */
+.status-select {
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    padding: 6px 28px 6px 12px;
+    border-radius: 999px;
+    border: none;
+    font-size: 0.78rem;
+    font-weight: 500;
+    cursor: pointer;
+    background-repeat: no-repeat;
+    background-position: right 9px center;
+    background-size: 10px 6px;
+}
+
+/* === Status: Active (green) === */
+.status-active {
+    background: rgba(34, 197, 94, 0.15);
+    color: #166534;
+}
+.status-active:hover {
+    background: rgba(34, 197, 94, 0.25);
+}
+
+/* === Status: Temporary (blue) === */
+.status-temp {
+    background: rgba(59, 130, 246, 0.15);
+    color: #1e3a8a;
+}
+.status-temp:hover {
+    background: rgba(59, 130, 246, 0.25);
+}
+
+/* === Status: On Leave (orange/red) === */
+.status-leave {
+    background: rgba(249, 115, 22, 0.15);
+    color: #9a3412;
+}
+.status-leave:hover {
+    background: rgba(249, 115, 22, 0.25);
+}
+
+.status-select:focus {
+    outline: none;
+    box-shadow: 0 0 0 2px #ffffff;
+}
+
+/* Save button */
+.btn-save {
+    align-items: center;
+    gap: 5px;
+    padding: 4px 13px;
+    border-radius: 999px;
+    border: 1px solid #d4e4ff;
+    background: #f4f7ff;
+    font-size: 0.78rem;
+    font-weight: 500;
+    cursor: pointer;
+    color: rgb(60, 85, 120);
+    text-decoration: none;
+}
+
+.btn-save:hover {
+    text-decoration: none;
+    background: #e5efff;
+}
+
+/* Info card with editable fields */
+.profile-info-card {
+    background: #f9fafb;
+    border-radius: 24px;
+    padding: 18px 22px 20px;
+}
+
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: 40px;
+}
+
+.info-item {
+    font-size: 0.3rem;
+}
+
+.info-label {
+    display: block;
+    font-weight: 600;
+    color: #4b5563;
+    margin-bottom: 4px;
+}
+
+/* Input style */
+.info-input {
+    width: 100%;
+    border: 1px solid #e0e7ff;
+    background: #f9fafb;
+    border-radius: 12px;
+    padding: 8px 12px;
+    font-size: 0.88rem;
+    color: #111827;
+    transition: all 0.25s ease;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+.info-input::placeholder {
+    color: #9ca3af;
+}
+
+.info-input:focus {
+    outline: none;
+    border-color: #4f46e5;
+    background: #ffffff;
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
+}
+
+/* Photo card */
+.profile-photo-card {
+    background: #f9fafb;
+    border-radius: 24px;
+    padding: 18px 18px 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+.profile-photo-frame {
+    width: 100%;
+    border-radius: 20px;
+    overflow: hidden;
+    background: #e5e7eb;
+}
+
+.profile-photo-frame img {
+    width: 100%;
+    height: 260px;
+    object-fit: cover;
+    display: block;
+}
+
+/* Upload button */
+.upload-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    border-radius: 999px;
+    border: none;
+    padding: 6px 12px;
+    font-size: 0.75rem;
+    background: #ffffff;
+    color: #111827;
+    box-shadow: 0 6px 14px rgba(15, 23, 42, 0.08);
+    cursor: pointer;
+}
+
+/* Responsive behaviour */
+@media (max-width: 1024px) {
+    .profile-top-row,
+    .profile-bottom-row {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .info-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 640px) {
+    .info-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+/* Optional: keep pill size consistent */
+.status-pill {
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    border: none;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.status-select.status-active {
+  background: rgba(34, 197, 94, 0.15);
+  color: #166534;
+}
+
+.status-select.status-temporary {
+  background: rgba(59, 130, 246, 0.15);
+  color: #1e3a8a;
+}
+
+.status-select.status-on-leave {
+  background: rgba(249, 115, 22, 0.15);
+  color: #9a3412;
+}
+

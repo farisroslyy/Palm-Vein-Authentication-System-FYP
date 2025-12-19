@@ -1,0 +1,359 @@
+/* 11.maintenanceRoom.css */
+/* Extra styling specifically for Maintenance (Room Venue) page */
+
+/* Main card – same feel as archive */
+.maintenance-list-card {
+    max-width: 1150px;
+    margin: 8px auto 0;
+    padding: 18px 32px 22px;
+}
+
+/* Reuse staff-list-card look (same as archive) */
+.staff-list-card {
+    max-width: 100%;
+    margin: 12px auto;
+    padding: 16px 20px;
+    border-radius: 16px;
+}
+
+/* Header row: title + search */
+.staff-list-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.staff-list-header h2 {
+    font-size: 1.4rem;
+    font-weight: 600;
+    margin: 0;
+}
+
+/* Search bar */
+.search-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    background: #f3f4f6;
+    border-radius: 999px;
+    padding: 4px 6px 4px 14px;
+}
+
+.search-input {
+    flex: 1;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-size: 0.85rem;
+}
+
+.search-input::placeholder {
+    color: #9ca3af;
+}
+
+.search-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 999px;
+    border: none;
+    background: #f3f4f6;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.search-btn i {
+    font-size: 1rem;
+    color: #6b7280;
+}
+
+/* Table layout tweaks */
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+/* Table header */
+.staff-table thead {
+    background-color: #f1f2f4;
+    border-radius: 12px;
+}
+
+.staff-table thead tr {
+    text-align: left;
+    color: #6b7280;
+    font-size: 0.78rem;
+}
+
+.staff-table th,
+.staff-table td {
+    padding: 9px 8px;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.staff-table th.actions-col,
+.staff-table td.actions-cell {
+    text-align: center;
+    width: 130px;
+}
+
+/* Status pill base */
+.status-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+/* Room status variants */
+.status-pill.vacant {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.status-pill.in-use {
+    background: #dbeafe;
+    color: #1d4ed8;
+}
+
+.status-pill.unavailable {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+.actions-cell{
+  display:flex;
+  gap:10px;
+  justify-content:flex-end;
+  align-items:center;
+}
+
+.icon-btn{
+  width:34px;
+  height:34px;
+  border-radius:999px;
+  background:#f3f4f6;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  text-decoration:none;
+}
+
+.icon-btn .icon{
+  width:18px;
+  height:18px;
+  fill:#2b2b2b;
+}
+
+.icon-btn.edit{
+  background:#eef2ff;
+}
+
+.icon-btn.edit .icon{
+  fill:#2563eb;
+}
+
+
+/* Action buttons (view/edit/more) */
+.icon-btn {
+    width: 28px;
+    height: 28px;
+    border-radius: 999px;
+    border: 1px solid #e5e7eb;
+    background: #f9fafb;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9rem;
+    cursor: pointer;
+    margin-inline: 2px;
+    transition: background 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.icon-btn:hover {
+    background: #e5e7eb;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 10px rgba(148, 163, 184, 0.45);
+}
+
+/* Toggle switch for Restricted */
+.toggle {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    width: 40px;
+    height: 22px;
+}
+
+.toggle input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.toggle-slider {
+    position: absolute;
+    cursor: pointer;
+    inset: 0;
+    background: #e5e7eb;
+    border-radius: 999px;
+    transition: background 0.2s ease;
+}
+
+.toggle-slider::before {
+    content: "";
+    position: absolute;
+    height: 18px;
+    width: 18px;
+    left: 3px;
+    top: 2px;
+    background-color: #ffffff;
+    border-radius: 50%;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+    transition: transform 0.2s ease;
+}
+
+.toggle input:checked + .toggle-slider {
+    background: #22c55e;
+}
+
+.toggle input:checked + .toggle-slider::before {
+    transform: translateX(16px);
+}
+
+
+.table-info {
+    min-height: 18px;
+}
+
+/* Pagination controls */
+.room-pagination {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.page-btn {
+    border: none;
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-size: 0.78rem;
+    background: #e5e7eb;
+    cursor: pointer;
+    min-width: 72px;
+}
+
+.page-btn:disabled {
+    opacity: 0.45;
+    cursor: default;
+}
+
+.pagination-pages {
+    display: inline-flex;
+    gap: 4px;
+}
+
+.page-number {
+    min-width: 28px;
+    height: 28px;
+    border-radius: 999px;
+    border: none;
+    background: #e5e7eb;
+    font-size: 0.78rem;
+    cursor: pointer;
+}
+
+.page-number.active {
+    background: #2563eb;
+    color: #ffffff;
+}
+
+
+/* Footer container now holds both pagination and add-room */
+.table-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 16px;
+    gap: 16px;
+    font-size: 0.78rem;
+    color: #6b7280;
+    flex-wrap: wrap;
+}
+
+/* Combine table info + Add Room in one line */
+.table-footer .right-section {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.footer-left {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+/* keep your existing .add-room-btn styles, no change needed */
+
+
+/* Move Add Room button beside “Showing …” text */
+.add-room-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 8px;
+    border-radius: 12px;
+    border: none;
+    color: #ffffff;
+    font-size: 0.8rem;
+    cursor: pointer;
+    text-decoration: none; /* removes underline for <a> */
+    background: #2563eb;
+    color: #ffffff;
+    box-shadow: 0 12px 24px rgba(37, 99, 235, 0.35);
+    transition: transform 0.1s ease, box-shadow 0.1s ease, background 0.1s ease;
+}
+
+
+.add-room-btn:hover {
+    background: #1e40af;
+    transform: translateY(-1px);
+}
+
+.add-room-btn i {
+    font-size: 1rem;
+}
+
+/* Make sure sidebar stays fixed width */
+.sidebar {
+    flex-shrink: 0;
+}
+
+@media (max-width: 900px) {
+    .maintenance-list-card {
+        padding-inline: 18px;
+    }
+
+    .staff-list-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .table-footer {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+.link-room, .link-doctor {
+  text-decoration: none;
+  color: inherit;
+}
+

@@ -1,0 +1,249 @@
+/* ========= PROFILE VIEW LAYOUT ========= */
+
+/* Header row inside the profile card */
+.profile-header-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.profile-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Status pill */
+.status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    border: none;
+    background: rgba(34, 197, 94, 0.16);
+    color: #166534;
+}
+.status-pill.archived {
+    background-color: #ffdddd;
+    color: #d9534f;
+}
+
+/* Make “Inactive” pill match design */
+.status-pill.inactive {
+  background: #ffe8e8;
+  color: #ff0000;
+}
+
+.status-pill.active {
+    background: rgba(34, 197, 94, 0.16);
+    color: #166534;
+}
+
+.status-pill.temporary {
+    background: rgba(59, 130, 246, 0.16);
+    color: #1d4ed8;
+}
+
+.status-pill.on-leave {
+    background: rgba(249, 115, 22, 0.18);
+    color: #c2410c;
+}
+
+/* Small round icon buttons (edit / close) */
+.btn-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 999px;
+    background: #f3f4f6;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    text-decoration: none;
+    color: #111827;
+    cursor: pointer;
+    transition: background 0.15s ease, transform 0.15s ease;
+}
+
+.btn-icon:hover {
+    background: #e5e7eb;
+    transform: translateY(-1px);
+}
+
+/* ===== PROFILE BODY LAYOUT ===== */
+.profile-body {
+    margin-top: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+/* Top row: photo + info */
+.profile-top-row {
+    display: grid;
+    grid-template-columns: 260px minmax(0, 1fr);
+    gap: 24px;
+}
+
+/* ✅ Bottom row: ONLY log card (full width) */
+.profile-bottom-row {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+}
+
+/* Left photo card */
+.profile-photo-card {
+    background: #f9fafb;
+    border-radius: 24px;
+    padding: 18px 18px 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+.profile-photo-frame {
+    width: 100%;
+    border-radius: 20px;
+    overflow: hidden;
+    background: #e5e7eb;
+}
+
+.profile-photo-frame img {
+    width: 100%;
+    height: 260px;
+    object-fit: cover;
+    display: block;
+}
+
+/* Info card */
+.profile-info-card {
+    background: #f9fafb;
+    border-radius: 24px;
+    padding: 18px 22px 18px;
+}
+
+/* === CLEAN ALIGNMENT GRID FOR VIEW PROFILE === */
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    column-gap: 100px;
+    row-gap: 40px;
+    align-items: start;
+    justify-content: space-between;
+    padding-top: 20px;
+}
+
+.info-item {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.info-label {
+    font-weight: 600;
+    color: #374151;
+    font-size: 0.88rem;
+}
+
+.info-value {
+    font-size: 0.9rem;
+    color: #111827;
+    font-weight: 480;
+}
+
+/* Log history card */
+.log-card {
+    background: #f9fafb;
+    border-radius: 24px;
+    padding: 18px 22px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.log-title {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #111827;
+}
+
+/* Table-like log layout */
+.log-table {
+    margin-top: 4px;
+    border-radius: 18px;
+    overflow: hidden;
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+}
+
+.log-table-header,
+.log-row {
+    display: grid;
+    grid-template-columns: 60px minmax(0, 1.5fr) minmax(0, 1fr);
+    align-items: center;
+    padding: 8px 14px;
+    font-size: 0.8rem;
+}
+
+.log-table-header {
+    background: #e5f0ff;
+    font-weight: 600;
+    color: #4b5563;
+}
+
+.log-row {
+    border-top: 1px solid #e5e7eb;
+}
+
+.room-index {
+    display: inline-flex;
+    width: 22px;
+    height: 22px;
+    border-radius: 999px;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.7rem;
+}
+
+.log-col-name {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.log-room-thumb {
+    width: 34px;
+    height: 34px;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #e5e7eb;
+    margin-right: 10px;
+    flex-shrink: 0;
+}
+
+.log-room-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.log-room-name {
+    font-weight: 500;
+}
+
+/* Responsive: stack everything on smaller screens */
+@media (max-width: 1024px) {
+    .profile-top-row {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .info-grid {
+        grid-template-columns: 1fr;
+        column-gap: 0;
+        row-gap: 16px;
+    }
+}

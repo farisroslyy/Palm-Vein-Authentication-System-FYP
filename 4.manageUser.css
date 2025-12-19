@@ -1,0 +1,449 @@
+/* 4.manageUser.css */
+/* This file extends 3.dashboardAdmin.css for the Manage User page */
+
+.staff-list-card {
+    max-width: 100%;
+    max-width: 1700px !important;
+    margin: 12px auto;
+    padding: 16px 20px;
+    border-radius: 16px; 
+    width: 100% !important;
+
+}
+
+
+.staff-list-card table {
+    font-size: 0.9rem;
+}
+
+.staff-list-card th,
+.staff-list-card td {
+    padding: 8px 10px;
+}
+
+
+.staff-list-header {
+    margin-bottom: 8px; 
+}
+
+
+/* prevent table wrapper or card from shrinking inside parent */
+.content-inner {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;  /* keep centered */
+    box-sizing: border-box;
+    max-width: 1700px !important;
+
+}
+
+
+/* Search bar styling */
+.search-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    background: #f3f4f6;
+    border-radius: 999px;
+    padding: 4px 6px 4px 14px;
+}
+
+.search-input {
+    flex: 1;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-size: 0.85rem;
+}
+
+.search-input::placeholder {
+    color: #9ca3af;
+}
+
+.search-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 999px;
+    border: none;
+    background: #f3f4f6;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.search-btn i {
+    font-size: 1rem;
+    color: #ffffff;
+}
+
+/* Table */
+.table-wrapper {
+    flex: 1;
+    min-height: 400px;
+    display: flex;
+    flex-direction: column;
+    justify-content: start;
+    position: relative;
+    background: #fff;
+    border-radius: 16px;
+    overflow: hidden;
+}
+
+/* Center the “No results” text nicely */
+.no-results {
+    position: absolute;
+    top: 55%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: #6b7280;
+    font-size: 0.95rem;
+    text-align: center;
+    white-space: nowrap; /* prevent wrapping */
+    margin: 40px 0;
+    opacity: 0;
+    animation: fadeIn 0.4s ease forwards;
+    pointer-events: none;
+}
+
+
+/* smooth fade-in */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translate(-50%, -45%);
+    }
+    to {
+        opacity: 1;
+        transform: translate(-50%, -50%);
+    }
+}
+
+.manage-user-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.85rem;
+    background: #ffffff;
+}
+
+
+.manage-user-table thead tr {
+    background: #f3f4f6;
+    text-align: left;
+    color: #6b7280;
+    font-size: 0.78rem;
+}
+
+.manage-user-table th,
+.manage-user-table td {
+    padding: 10px 12px;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.manage-user-table tbody tr:hover {
+    background: #f9fafb;
+}
+
+/* Staff info cell */
+.staff-name-cell {
+    min-width: 220px;
+}
+
+.staff-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.staff-info img {
+    width: 40px;
+    height: 40px;
+    border-radius: 999px;
+    object-fit: cover;
+}
+
+.staff-text {
+    display: flex;
+    flex-direction: column;
+}
+
+.staff-name {
+    font-weight: 500;
+}
+
+/* Status pills */
+.status-pill {
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    border: none;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Make “Inactive” pill match design */
+.status-pill.inactive {
+  background: #ffe8e8;
+  color: #ff0000;
+}
+
+.status-pill.active {
+    background: rgba(34, 197, 94, 0.16);
+    color: #166534;
+}
+
+.status-pill.temporary {
+    background: rgba(59, 130, 246, 0.16);
+    color: #1d4ed8;
+}
+
+.status-pill.on-leave {
+    background: rgba(249, 115, 22, 0.18);
+    color: #c2410c;
+}
+
+/* Actions */
+.action-group {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.action-btn {
+    width: 28px;
+    height: 28px;
+    border-radius: 999px;
+    border: none;
+    background: #f3f4f6;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: background 0.15s ease, transform 0.15s ease;
+}
+
+.action-btn:hover {
+    background: #e5e7eb;
+    transform: translateY(-1px);
+}
+
+.action-btn i {
+    font-size: 18px;
+}
+
+.btn-icon{
+  width:34px;
+  height:34px;
+  border-radius:999px;
+  background:#f3f4f6;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  text-decoration:none;
+}
+
+.btn-icon .icon{
+  width:18px;
+  height:18px;
+  fill:#2b2b2b;
+}
+
+
+/* Archive / pagination row */
+.staff-footer-row {
+    margin-top: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.actions-cell{
+  display:flex;
+  gap:10px;
+  justify-content:flex-end;
+  align-items:center;
+}
+
+.icon-btn{
+  width:34px;
+  height:34px;
+  border-radius:999px;
+  background:#f3f4f6;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  text-decoration:none;
+}
+
+.icon-btn .icon{
+  width:18px;
+  height:18px;
+  fill:#2b2b2b;
+}
+
+.icon-btn.edit{
+  background:#eef2ff;
+}
+
+.icon-btn.edit .icon{
+  fill:#2563eb;
+}
+
+.icon-btn.danger{
+  background:#ffecec;
+}
+
+.icon-btn.danger .icon{
+  fill:#ff4d4f;
+}
+
+/* View archive button */
+.btn-archive {
+    border-radius: 12px;
+    border: 1px solid #d1d5db;
+    background: #ffffff;
+    padding: 6px 8px;
+    font-size: 0.8rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+}
+
+
+.btn-archive i {
+    font-size: 1rem;
+}
+
+/* Pagination */
+.pagination {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.78rem;
+}
+
+.page-btn {
+    border-radius: 999px;
+    border: 1px solid #d1d5db;
+    background: #ffffff;
+    padding: 5px 12px;
+    cursor: pointer;
+    min-width: 60px;
+}
+
+.page-btn.active {
+    background: #2563eb;
+    color: #ffffff;
+    border-color: #2563eb;
+}
+
+
+/* Responsive tweaks */
+@media (max-width: 1024px) {
+
+    .staff-list-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .search-wrapper {
+        max-width: 100%;
+    }
+
+    .table-wrapper {
+        overflow-x: auto;
+        width: max-content;
+        
+    }
+
+}
+
+/* Page-specific tweaks; shared look comes from 11.maintenanceRoom.css */
+
+/* Action button states */
+.icon-btn.danger { border-color:#fca5a5; background:#fff1f2; }
+.icon-btn.danger:hover { background:#fee2e2; }
+
+/* Avatar/name cell layout (safeguard if not in global CSS) */
+.staff-info { display:flex; align-items:center; gap:10px; }
+.staff-info img { width:28px; height:28px; border-radius:50%; object-fit:cover; }
+
+/* Email column trim on small screens */
+@media (max-width: 1000px){
+  .staff-table td:nth-child(7), .staff-table th:nth-child(7){
+    max-width: 220px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+}
+
+.link-room, .link-doctor {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* ===== Palm Modal ===== */
+.modal{
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  z-index: 9999;
+}
+.modal.hidden{ display:none; }
+
+.modal-content{
+  position: relative;
+  width: min(640px, 92vw);
+  background: #fff;
+  border-radius: 18px;
+  padding: 16px;
+  overflow: hidden; /* ✅ important: video won't overflow */
+  box-shadow: 0 20px 60px rgba(0,0,0,.25);
+}
+
+/* title */
+#modalTitle{
+  margin: 2px 0 12px;
+  font-size: 16px;
+  font-weight: 600;
+  text-align: center;
+}
+
+/* ✅ camera fits inside card */
+#camera{
+  display: block;
+  width: 100%;
+  height: 340px;          /* adjust if you want */
+  max-height: 55vh;       /* responsive */
+  object-fit: cover;      /* fill nicely */
+  border-radius: 14px;
+  background: #111;
+}
+
+/* smaller X button */
+.modal-close{
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 32px;            /* ✅ smaller */
+  height: 32px;           /* ✅ smaller */
+  border-radius: 999px;
+  border: 1px solid rgba(0,0,0,.08);
+  background: rgba(255,255,255,.9);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  padding: 0;
+}
+.modal-close:hover{ background:#fff; }
+.modal-close svg{ width: 16px; height: 16px; } /* ✅ smaller icon */
+

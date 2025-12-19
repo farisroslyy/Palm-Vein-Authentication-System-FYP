@@ -1,0 +1,368 @@
+/* 6.registerUser.css */
+
+/* =========================
+   CARD / PAGE FORM
+========================= */
+
+.register-card{
+  max-width: 1250px;
+  margin: 10px auto 0;
+  padding: 60px 60px 70px;
+  border-radius: 26px;
+  background: #ffffff;
+  box-shadow: 0 18px 45px rgba(15, 35, 80, 0.08);
+}
+
+.register-card h2{
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: #1e293b;
+  margin-top: -40px;
+  margin-bottom: 24px;
+  max-width: 1320px;
+}
+
+#registerForm{
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+}
+
+.form-row{
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  column-gap: 70px;
+  row-gap: 26px;
+  margin-bottom: 0;
+}
+
+.form-row:has(.input-group:nth-child(3)){
+  grid-template-columns: repeat(3, 1fr);
+  column-gap: 70px;
+}
+
+.input-group{
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.input-group label{
+  display: block;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #1f2937;
+  margin-bottom: 8px;
+}
+
+.input-group input,
+.input-group select{
+  width: 100%;
+  border: 1.8px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: 1rem;
+  color: #111827;
+  outline: none;
+  transition: 0.25s ease;
+  text-align: left;
+  box-sizing: border-box;
+  background: #fff;
+}
+
+.input-group input::placeholder{
+  color: #9ca3af;
+  text-align: left;
+}
+
+.input-group input:focus,
+.input-group select:focus{
+  border-color: #2563eb;
+  background: #ffffff;
+  box-shadow: 0 0 0 1px rgba(37, 99, 235, 0.18);
+}
+
+/* =========================
+   NEW: PHOTO + OPTIONS ROW
+========================= */
+
+.photo-status-row{
+  grid-template-columns: repeat(3, 1fr);
+  column-gap: 70px;
+}
+
+.photo-placeholder:hover{
+  border-color: #2563eb;
+  background: #f4f8ff;
+}
+
+/* Square photo placeholder (fixed size, not expanding) */
+.photo-placeholder{
+  width: 200px;          /* fixed square size */
+  height: 200px;
+  border: 2px dashed #cbd5e1;
+  border-radius: 14px;
+  background: #f8fafc;
+  display: grid;
+  place-items: center;
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.photo-placeholder img{
+  width: 100%;
+  height: 100%;
+  object-fit: cover;     /* keep image nicely inside square */
+  display: none;
+}
+
+.photo-placeholder-text{
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #64748b;
+  padding: 0 16px;
+  text-align: center;
+}
+
+/* tighter spacing for the photo + status/admin + expiry row */
+.photo-status-row{
+  grid-template-columns: repeat(3, 1fr);
+  column-gap: 35px;  /* was 70px */
+  row-gap: 12px;     /* tighter */
+  align-items: start;
+}
+
+/* Fix global CSS affecting checkbox */
+.admin-check{
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* make date inputs look consistent (join date + expiry date) */
+.input-group input[type="date"]{
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+
+  height: 44px;          /* consistent height */
+  padding: 10px 14px;    /* same padding */
+  line-height: 22px;
+  border: 1.8px solid #e2e8f0;
+  border-radius: 10px;
+  box-sizing: border-box;
+  background: #fff;
+}
+
+
+.admin-check input[type="checkbox"]{
+  appearance: auto !important;
+  -webkit-appearance: checkbox !important;
+  width: 18px !important;
+  height: 18px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: none !important;
+  box-shadow: none !important;
+  background: transparent !important;
+}
+
+/* =========================
+   BOTTOM ACTION BAR
+========================= */
+
+.form-actions{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-top: 14px;
+}
+
+.actions-left{
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.actions-right{
+  display: flex;
+  justify-content: flex-end;
+}
+
+.file-hint{
+  font-size: 0.85rem;
+  color: #64748b;
+  font-weight: 500;
+}
+
+/* Buttons */
+.btn-blue{
+  background: #2563eb;
+  color: #ffffff;
+  border: none;
+  border-radius: 10px;
+  padding: 12px 26px;
+  font-weight: 500;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  box-shadow: 0 10px 18px rgba(37, 99, 235, 0.35);
+}
+.btn-blue:hover{
+  background: #1d4ed8;
+  transform: translateY(-1px);
+}
+
+.btn-outline{
+  background: #ffffff;
+  color: #2563eb;
+  border: 1.8px solid #cfe0ff;
+  box-shadow: none;
+}
+.btn-outline:hover{
+  background: #f4f8ff;
+}
+
+.btn-green{
+  background: linear-gradient(135deg, #22c55e, #16a34a);
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  padding: 13px 34px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.25s ease;
+  box-shadow: 0 10px 30px rgba(34, 197, 94, 0.25);
+}
+.btn-green:hover{
+  transform: translateY(-1px);
+}
+
+/* Alerts */
+.alert{
+  padding: 12px 14px;
+  border-radius: 10px;
+  margin-bottom: 16px;
+  font-weight: 600;
+  font-size: 14px;
+}
+.alert-error{ background:#fee2e2; color:#991b1b; }
+.alert-success{ background:#dcfce7; color:#166534; }
+
+/* =========================
+   MODAL
+========================= */
+
+.modal{
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(15, 23, 42, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+}
+
+.modal.hidden{ display:none; }
+
+.modal-content{
+  width: 100%;
+  max-width: 430px;
+  background: #ffffff;
+  border-radius: 22px;
+  padding: 22px 22px 22px;
+  box-shadow: 0 22px 55px rgba(0,0,0,0.28);
+  position: relative;
+}
+
+.modal-content h3{
+  font-size: 18px;
+  font-weight: 700;
+  color: #0f172a;
+  text-align: center;
+  margin: 10px 0 14px;
+}
+
+.modal-close{
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  border: 1.8px solid #e2e8f0;
+  background: #ffffff;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: .2s ease;
+  color: #0f172a;
+}
+
+.modal-close:hover{
+  background: #f8fafc;
+  transform: translateY(-1px);
+}
+
+.camera-box{
+  width: 100%;
+  max-width: 320px;
+  margin: 0 auto;
+  aspect-ratio: 3 / 4;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #000;
+}
+
+.camera-box video{
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* =========================
+   Responsive
+========================= */
+
+@media (max-width: 1000px){
+  .register-card{
+    max-width: 94%;
+    padding: 30px 26px 40px;
+  }
+
+  .form-row{
+    grid-template-columns: 1fr;
+    column-gap: 0;
+  }
+
+  .form-row:has(.input-group:nth-child(3)){
+    grid-template-columns: 1fr;
+  }
+
+  .photo-status-row{
+    grid-template-columns: 1fr;
+  }
+
+  .register-card h2{
+    margin-top: 0;
+  }
+
+  .form-actions{
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .actions-right{
+    width: 100%;
+  }
+  .actions-right .btn-green{
+    width: 100%;
+  }
+}

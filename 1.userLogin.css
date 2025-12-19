@@ -1,0 +1,382 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background: radial-gradient(circle at top left, #e7f3ff 0%, #f6fbff 40%, #d6ecff 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;   /* ✅ center vertically */
+    padding: 24px 16px;
+    color: #1b2740;
+}
+
+
+.logo {
+    margin-bottom: 16px;
+    text-align: center;
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: #174f9e;
+    cursor: pointer;  
+}
+
+.logo span {
+    display: block;
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: #3e628f;
+    margin-top: 4px;
+}
+
+.card {
+    background: #ffffff;
+    border-radius: 32px;
+    box-shadow: 0 28px 60px rgba(20, 50, 90, 0.18);
+    width: 100%;
+    max-width: 420px;
+    padding: 32px 24px 30px;
+    text-align: center;
+    min-height: 550px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.card-title {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 24px;
+}
+
+.camera-wrapper {
+    position: relative;
+    margin: 0 auto;
+    width: 260px;
+    max-width: 80vw;
+    aspect-ratio: 3 / 4;
+    border-radius: 32px;
+    overflow: hidden;
+    background: #000;
+}
+
+video#camera,
+video#cameraFail {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* frame overlay */
+.frame-overlay {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.frame-rect {
+    position: relative;
+    width: 80%;
+    height: 80%;
+}
+
+.frame-corner {
+    position: absolute;
+    width: 32px;
+    height: 32px;
+    border: 4px solid #000000;
+    border-radius: 10px;
+}
+
+.frame-corner.tl {
+    top: 0;
+    left: 0;
+    border-right: none;
+    border-bottom: none;
+}
+
+.frame-corner.tr {
+    top: 0;
+    right: 0;
+    border-left: none;
+    border-bottom: none;
+}
+
+.frame-corner.bl {
+    bottom: 0;
+    left: 0;
+    border-right: none;
+    border-top: none;
+}
+
+.frame-corner.br {
+    bottom: 0;
+    right: 0;
+    border-left: none;
+    border-top: none;
+}
+
+/* horizontal guide line */
+.frame-line {
+    position: absolute;
+    left: 5%;
+    right: 5%;
+    height: 6px;
+    border-radius: 999px;
+    background: rgba(0, 0, 0, 0.9);
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.helper-text {
+    margin-top: 25px;
+    font-size: 13px;
+    color: #6b7280;
+}
+
+.status {
+    margin-top: 15px;
+    font-size: 12px;
+    color: #ef4444;
+}
+
+.status.ok {
+    color: #16a34a;
+}
+
+/* utility */
+.hidden {
+    display: none;
+}
+
+/* success state */
+.check-icon {
+    width: 96px;
+    height: 96px;
+    border-radius: 50%;
+    background: #22c55e;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 40px;
+    box-shadow: 0 14px 30px rgba(34, 197, 94, 0.4);
+}
+
+.check-icon span {
+    color: #ffffff;
+    font-size: 52px;
+    line-height: 1;
+}
+
+.success-title {
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.success-name {
+    font-size: 18px;
+    font-weight: 600;
+    color: #15163d;
+    margin-bottom: 32px;
+}
+
+.success-time {
+    font-size: 13px;
+    color: #6b7280;
+    margin-top: 70px;
+}
+
+/* failure state */
+.error-icon {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: #ef4444;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: -20px auto 8px;
+    box-shadow: 0 10px 24px rgba(239, 68, 68, 0.35);
+}
+
+.error-icon span {
+    color: #ffffff;
+    font-size: 32px;
+    line-height: 1;
+    transform: translateY(-1px);
+}
+
+.error-title {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+.failure-actions {
+    margin-top: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+}
+
+.btn-primary,
+.btn-ghost {
+    border-radius: 999px;
+    padding: 8px 20px;
+    font-size: 12px;
+    font-weight: 500;
+    border: none;
+    cursor: pointer;
+}
+
+.btn-primary {
+    background: #6b7280;
+    color: #ffffff;
+    box-shadow: 0 8px 18px rgba(55, 65, 81, 0.35);
+}
+
+.btn-ghost {
+    background: transparent;
+    color: #374151;
+}
+
+.btn-ghost span.icon {
+    margin-left: 4px;
+    border-radius: 50%;
+    border: 1px solid #9ca3af;
+    padding: 1px 5px;
+    font-size: 11px;
+}
+
+/* Help & Support panel */
+.help-header {
+    background: #9fbad4;
+    color: #1b2740;
+    border-radius: 999px;
+    padding: 8px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 10px;
+    margin: 0 auto 24px;
+    max-width: 320px;
+}
+
+.help-back-btn {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    border: none;
+    background: #ffffff;
+    color: #1b2740;
+    font-size: 14px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    flex-shrink: 0;
+}
+
+.help-title {
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.help-content {
+    text-align: left;
+    font-size: 14px;
+    color: #111827;
+    line-height: 1.6;
+    margin-top: 8px;
+}
+
+.help-section {
+    margin-bottom: 16px;
+}
+
+.help-section-title {
+    font-weight: 700;
+    margin-bottom: 4px;
+}
+
+.help-bullet {
+    display: flex;
+    gap: 6px;
+}
+
+.help-bullet span.emoji {
+    width: 18px;
+}
+
+.support-box {
+    margin: 70px auto 0;        /* ⬅️ Adds balanced spacing above, removes bottom pinning */
+    padding: 14px 18px;
+    background: #9fbad4;
+    border-radius: 22px;
+    max-width: 320px;
+    font-size: 12px;
+    color: #111827;
+    text-align: left;
+    box-shadow: 0 10px 24px rgba(148, 163, 184, 0.5);
+}
+
+
+.support-title {
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+.support-box ul {
+    list-style: none;
+    padding-left: 0;
+}
+
+.support-box li {
+    margin-bottom: 2px;
+}
+
+@media (max-width: 520px) {
+    .card {
+        padding: 24px 18px 32px;
+        border-radius: 24px;
+    }
+
+    .card-title {
+        font-size: 16px;
+    }
+}
+
+/* Bigger logo for palm scan page */
+#scanCard ~ .logo,
+#logoHome {
+    font-size: 28px;
+    margin-bottom: 30px;   /* move logo up */
+
+    
+}
+
+#scanCard ~ .logo span,
+#logoHome span {
+    font-size: 14px;
+}
+
+.logo-scan {
+    font-size: 44px;
+
+}
+
+.logo-scan span {
+    font-size: 14px;
+}

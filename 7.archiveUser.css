@@ -1,0 +1,256 @@
+/* 7.archiveUser.css */
+/* Extra styling specifically for Archived User page */
+
+/* Archived user main card – move content slightly up */
+.archive-list-card {
+    max-width: 1150px;
+    margin: 8px auto 0;        /* was: margin-top: 12px; */
+    padding: 18px 32px 22px;   /* reduced top padding (22 → 18) so header sits higher */
+}
+
+.staff-list-card {
+    max-width: 100%;
+    margin: 12px auto;
+    padding: 16px 20px;
+    border-radius: 16px; 
+}
+
+/* Header row: title + search (tighter like Manage User) */
+.staff-list-header {
+    display: flex;
+    align-items: center;           /* keep title + search on same vertical line */
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 12px;           /* slightly less space below the header */
+}
+
+.staff-list-header h2 {
+    font-size: 1.4rem;
+    font-weight: 600;
+    margin: 0;                     /* remove default top margin just in case */
+}
+
+/* Search bar (same vibe as Manage User) */
+.search-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    background: #f3f4f6;
+    border-radius: 999px;
+    padding: 4px 6px 4px 14px;
+}
+
+.search-input {
+    flex: 1;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-size: 0.85rem;
+}
+
+
+.search-input::placeholder {
+    color: #9ca3af;
+}
+
+.search-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 999px;
+    border: none;
+    background: #f3f4f6;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.search-btn i {
+    font-size: 1rem;
+    color: #ffffff;
+}
+
+/* Table layout tweaks */
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+/* Ensure table header matches Manage User's grey background */
+.staff-table thead {
+    background-color: #f1f2f4;   /* soft grey header background */
+    border-radius: 12px;
+}
+
+.staff-table thead tr {
+    text-align: left;
+    color: #6b7280;              /* grey text like Manage User */
+    font-size: 0.78rem;
+}
+
+
+.staff-table th,
+.staff-table td {
+    padding: 9px 8px;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.staff-table th.actions-col,
+.staff-table td.actions-cell {
+    text-align: center;
+    width: 130px;
+}
+
+/* Status pill for archived */
+.status-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.status-pill.archived {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+.actions-cell{
+  display:flex;
+  gap:10px;
+  justify-content:flex-end;
+  align-items:center;
+}
+
+.icon-btn{
+  width:34px;
+  height:34px;
+  border-radius:999px;
+  background:#f3f4f6;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  text-decoration:none;
+}
+
+.icon-btn .icon{
+  width:18px;
+  height:18px;
+  fill:#2b2b2b;
+}
+
+.icon-btn.restore{
+  background:#e9f7ef;
+}
+
+.icon-btn.restore .icon{
+  fill:#2ecc71;
+}
+
+
+/* Action buttons (view + restore only) */
+.icon-btn {
+    width: 28px;
+    height: 28px;
+    border-radius: 999px;
+    border: 1px solid #e5e7eb;
+    background: #f9fafb;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9rem;
+    cursor: pointer;
+    margin-inline: 2px;
+    transition: background 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.icon-btn:hover {
+    background: #e5e7eb;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 10px rgba(148, 163, 184, 0.45);
+}
+
+.icon-btn-restore {
+    border-color: #bfdbfe;
+    background: #eff6ff;
+}
+
+/* Footer: info + pagination */
+.table-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 16px;
+    gap: 16px;
+    font-size: 0.78rem;
+    color: #6b7280;
+}
+
+.table-info {
+    min-height: 18px;
+}
+
+/* Pagination controls */
+.archive-pagination {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.page-btn {
+    border: none;
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-size: 0.78rem;
+    background: #e5e7eb;
+    cursor: pointer;
+    min-width: 72px;
+}
+
+.page-btn:disabled {
+    opacity: 0.45;
+    cursor: default;
+}
+
+.pagination-pages {
+    display: inline-flex;
+    gap: 4px;
+}
+
+.page-number {
+    min-width: 28px;
+    height: 28px;
+    border-radius: 999px;
+    border: none;
+    background: #e5e7eb;
+    font-size: 0.78rem;
+    cursor: pointer;
+}
+
+.page-number.active {
+    background: #2563eb;
+    color: #ffffff;
+}
+
+/* Make sure the sidebar stays fixed width regardless of table height */
+.sidebar {
+    flex-shrink: 0;
+}
+
+@media (max-width: 900px) {
+    .archive-list-card {
+        padding-inline: 18px;
+    }
+
+    .staff-list-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .table-footer {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}

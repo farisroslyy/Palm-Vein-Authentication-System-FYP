@@ -1,0 +1,227 @@
+/* History main card – follows Maintenance look */
+.history-card {
+  max-width: 1700px;
+  margin: 12px auto 0;
+  padding: 20px 20px 20px !important;
+  width: 100% !important;
+  border-radius: 18px;
+  max-width: 1700px !important;
+}
+
+
+
+.content-inner,
+.content-main {
+  max-width: 1700px !important;
+}
+
+/* Header row */
+.history-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 280px;
+  margin-bottom: 24px;
+  margin-top: -5px;
+  
+}
+
+.history-header h2 {
+  font-size: 1.4rem;
+  font-weight: 600;
+}
+
+/* Extra gap after specific columns (optional) */
+.history-table th:nth-child(2),
+.history-table td:nth-child(2) {
+  padding-right: 120px !important;  /* Room */
+}
+
+
+.history-table th:nth-child(3),
+.history-table td:nth-child(3) {
+  padding-right: 60px !important;  /* Batch ID */
+}
+
+.history-table th:nth-child(4),
+.history-table td:nth-child(4) {
+  padding-right: 50px !important;  /* Doctor */
+}
+
+.history-table th:nth-child(5),
+.history-table td:nth-child(5) {
+  padding-right:  60px !important;  /* Role */
+}
+
+
+/* Select */
+.select-wrap {
+  position: relative;
+}
+.select-wrap i {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  color: #6b7280;
+}
+.select {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  padding: 8px 34px 8px 12px;
+  border-radius: 12px;
+  border: 1px solid #e5e7eb;
+  background: #fff;
+  font-size: 0.86rem;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 8px;
+  border-radius: 12px;
+  cursor: pointer;
+  font-size: 0.80rem;
+}
+
+/* Search (same style family as Maintenance) */
+.search-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  background: #f3f4f6;
+  border-radius: 999px;
+  padding: 4px 6px 4px 14px;
+}
+.search-input {
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 0.85rem;
+}
+.search-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  border: none;
+  background: #f3f4f6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.search-btn i { color: #6b7280; }
+
+/* Table */
+.table-wrapper { width: 100%; overflow-x: auto; }
+
+.history-table thead { background: #f1f2f4; }
+.history-table th,
+.history-table td {
+  padding: 7px 12px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.room-cell img {
+  width: 30px; height: 30px; border-radius: 999px; object-fit: cover;
+}
+
+.link-room, .link-doctor {
+  /*
+  color: #1f3a6d; 
+  font-weight: 500; 
+  */
+  text-decoration: none; 
+  color: inherit;
+}
+.link-room:hover, .link-doctor:hover { 
+    text-decoration: none; }
+
+/* Footer: download + pagination */
+.history-footer {
+  margin-top: 17px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 11px;
+  flex-wrap: wrap;
+}
+
+.btn-download {
+  background: #2563eb;
+  color: #ffffff;
+  border-color: #2563eb;
+}
+
+/*
+.btn-download:hover { background: #e5efff; }
+*/
+
+/*.page-btn.active {
+    background: #2563eb;
+    color: #ffffff;
+    border-color: #2563eb;
+} */
+
+.history-pagination { display: inline-flex; align-items: center; gap: 6px; }
+.page-btn {
+  border: none; border-radius: 999px; padding: 6px 14px;
+  font-size: 0.78rem; background: #e5e7eb; cursor: pointer; min-width: 72px;
+}
+.page-btn:disabled { opacity: .45; cursor: default; }
+.pagination-pages { display: inline-flex; gap: 4px; }
+.page-number {
+  min-width: 28px; height: 28px; border-radius: 999px; border: none;
+  background: #e5e7eb; font-size: 0.78rem; cursor: pointer;
+}
+.page-number.active { background: #2563eb; color: #fff; }
+
+
+/* Responsive */
+@media (max-width: 900px) {
+  .toolbar { flex-wrap: wrap; justify-content: flex-end; }
+}
+
+
+/* Make month + filter buttons look like green status pill */
+/* Toolbar (month / filter / search) */
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.toolbar .select {
+  background: #e3f7ea;      /* soft green background */
+  border: none;
+  color: #166534;           /* dark green text */
+  font-weight: 500;
+  border-radius: 999px;
+  padding: 12px 18px;
+}
+
+.toolbar .btn {
+  border: none;
+  background: rgba(59, 130, 246, 0.15);
+  color: #1e3a8a;
+  font-weight: 500;
+  border-radius: 999px;
+  padding: 12px 12px;
+}
+
+/* Center text inside the month dropdown */
+.toolbar .select {
+  text-align-last: center;
+}
+
+/* Hover state (optional) */
+.toolbar .select:hover {
+  background: #d5f0de;
+}
+.toolbar .btn:hover {
+  background: rgba(14, 106, 255, 0.15);
+}
